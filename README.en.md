@@ -72,6 +72,16 @@ afterwards — Activation Lock is inert while it is off, so do not lose the phon
 > These messages are emitted verbatim by the Windows MobileDevice framework, not by the app's
 > own UI strings, so this patch does not translate them.
 
+**A red "error" dialog whose body reads `Restore Successful.` means success**
+
+The app pastes the output of its bundled CLI tool `idevicebackup2.exe` into a message box that
+is styled as an error (title + red cross). Judge the result by the **body text**, not by the
+title or the icon.
+
+Those two lines come from `idevicebackup2.exe` and are intentionally left untranslated: the
+application uses that output to decide whether the restore worked, so editing it could turn a
+success into a reported failure.
+
 ## Caveats
 
 - Only UI text is touched. No logic, no parameter names, no plist keys.
