@@ -57,6 +57,21 @@ The script is idempotent — it always rebuilds from `.bak`, so re-running never
 - The product name `Cowabunga Lite`, device names, paths, URLs, plist keys
 - `Theme` has one unreferenced duplicate copy in the binary; it never reaches the screen
 
+## Common errors
+
+**`Restore Failed (Error Code 211)` / `Find My iPhone must be disabled before restoring`**
+
+Not a bug in this patch and not a bug in the app — it is an iOS restore precondition: while
+Find My iPhone (Activation Lock) is enabled, iOS refuses **any** backup restore.
+
+Fix: on the iPhone go to `Settings → [your Apple ID] → Find My → Find My iPhone` and turn it
+off (Apple ID password required). With Stolen Device Protection on, this may require waiting an
+hour or being at a familiar location. Then press "Apply Changes" again, and re-enable Find My
+afterwards — Activation Lock is inert while it is off, so do not lose the phone in that window.
+
+> These messages are emitted verbatim by the Windows MobileDevice framework, not by the app's
+> own UI strings, so this patch does not translate them.
+
 ## Caveats
 
 - Only UI text is touched. No logic, no parameter names, no plist keys.

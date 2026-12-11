@@ -53,6 +53,20 @@ python 汉化.py --restore  # 还原英文原版
 - `Cowabunga Lite` 程序名、设备名、路径与 URL
 - `Theme` 在文件里有一个无引用的重复副本，不影响界面
 
+## 常见错误
+
+**`Restore Failed (Error Code 211)` / `Find My iPhone must be disabled before restoring`**
+
+这不是汉化补丁的问题，也不是程序 bug，而是 iOS 的还原前置条件：只要「查找我的 iPhone」
+（激活锁）开着，iOS 就拒绝任何备份还原。
+
+解决：手机上 `设置 → 顶部 Apple ID 头像 → 查找 → 查找我的 iPhone` 关闭（需要 Apple ID 密码）。
+若开了「失窃设备保护」，关闭可能要求等 1 小时或身处常用地点附近。关掉后回到程序重按「应用更改」，
+成功后建议再把「查找我的 iPhone」打开——关闭期间激活锁是无效的，别在这段时间丢手机。
+
+> 这类报错由 Windows 的 MobileDevice 框架原文吐出，不属于程序自身的界面文案，
+> 所以汉化包不会翻译它。
+
 ## 副作用与风险
 
 - 只改界面文本，不碰任何功能逻辑、参数名或 plist 键名。
