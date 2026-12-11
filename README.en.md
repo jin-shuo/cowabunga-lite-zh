@@ -1,0 +1,85 @@
+# Cowabunga Lite Windows — Simplified Chinese Patch
+
+**English** · [简体中文](README.md)
+
+An offline localization script for [Cowabunga Lite](https://github.com/leminlimez/CowabungaLite)
+(Windows 1.0.2). Turns **183 UI strings** into Simplified Chinese: no network, no recompiling,
+no signing changes, one command to restore.
+
+> This repository ships the script **only**. No copy of the third-party application and no
+> modified binary is hosted here — grab the original from the author's repo.
+
+## Why there is no "language pack" for this app
+
+The application actually carries i18n hooks (`QTranslator::load` + `:/i18n/` +
+`installTranslator`), but the directory argument is hard-coded to the Qt **resource** path
+`:/i18n/`, and the executable never bundles a single `.qm` resource. That translation path has
+been dead since the day it was written — which is why the author never shipped a language pack.
+
+So we take the other road: every UI string in this app sits in the executable's `.rdata`
+section as plain UTF-8. Replace them in place.
+
+## How it works
+
+| Case | Handling |
+|---|---|
+| Chinese is shorter than English (most strings) | overwritten in place, trailing bytes zero-filled |
+| Chinese is longer (`Apply`, `Theme`, `Phone`, `Sure?`, `Done!` — 5 words) | the longest dialog translation is shortened to free a contiguous zero region, the new string is written there, and the **6** `lea reg,[rip+disp32]` instructions that referenced the old address are repointed |
+
+File length, section table and pointer tables stay untouched, so nothing has to be rebuilt and
+the PE layout never breaks. Total: **177** in-place replacements + **6** relocated references —
+**183** strings.
+
+## Usage
+
+Drop `汉化.py` next to `CowabungaLite.exe`, then:
+
+```bash
+python 汉化.py            # localize (auto-backs up CowabungaLite.exe.bak on first run)
+python 汉化.py --check    # dry run: report unmatched / over-long entries, write nothing
+python 汉化.py --restore  # revert to the original English build
+```
+
+Requires Python 3.8+, zero dependencies. No Python at all? Just rename
+`CowabungaLite.exe.bak` back to `CowabungaLite.exe`.
+
+The script is idempotent — it always rebuilds from `.bak`, so re-running never compounds changes.
+
+## Screenshots
+
+| Status Bar | Internal Options |
+|---|---|
+| ![status bar](screenshots/status-bar.png) | ![internal options](screenshots/internal-options.png) |
+
+## Left in English on purpose
+
+- `VPN` and the cellular-radio enums (`GPRS` / `4G` / `LTE` / `5G`) — translating them only hurts readability
+- The product name `Cowabunga Lite`, device names, paths, URLs, plist keys
+- `Theme` has one unreferenced duplicate copy in the binary; it never reaches the screen
+
+## Caveats
+
+- Only UI text is touched. No logic, no parameter names, no plist keys.
+- The patched executable differs byte-wise from the original (~6 KB of 1.68 MB). If your setup
+  validates hashes or has an allow-list, re-whitelist it. The app itself carries no digital
+  signature.
+- The tool writes system preferences to a connected iPhone (carrier text, status bar,
+  supervision, …). **Make an encrypted backup first**, and note it has no guaranteed support on
+  recent iOS versions.
+
+## Maintaining the translations
+
+All strings live in the `T` dict inside `汉化.py`, keyed by the exact English source text.
+Edit a value and re-run — the script re-checks byte lengths and refuses to write anything that
+would overflow.
+
+> Note: the Chinese value must be no longer in **bytes** than the English source (one CJK
+> character is 3 bytes in UTF-8). For words that cannot fit, move the entry into the `R` dict —
+> that path relocates and repoints and has no length limit.
+
+## License
+
+Script: MIT. UI source strings and the application itself belong to
+[leminlimez](https://github.com/leminlimez) and the
+[Cowabunga Lite contributors](https://github.com/leminlimez/CowabungaLite/graphs/contributors).
+This repository contains none of their binary artifacts.

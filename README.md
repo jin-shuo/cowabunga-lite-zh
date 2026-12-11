@@ -1,5 +1,7 @@
 # Cowabunga Lite Windows 简体中文补丁
 
+[English](README.en.md) · **简体中文**
+
 给 [Cowabunga Lite](https://github.com/leminlimez/CowabungaLite)（Windows 1.0.2）的
 **离线汉化脚本**。界面里 183 处英文 → 中文，不联网、不改签名逻辑、可一键还原。
 
