@@ -2,12 +2,20 @@
 
 **English** · [简体中文](README.md)
 
-An offline localization script for [Cowabunga Lite](https://github.com/leminlimez/CowabungaLite)
-(Windows 1.0.2). Turns **183 UI strings** into Simplified Chinese: no network, no recompiling,
-no signing changes, one command to restore.
+An offline localization of [Cowabunga Lite](https://github.com/Avangelista/CowabungaLiteUniversal)
+for Windows: **183 UI strings** turned into Simplified Chinese, plus the patch script that did it
+and a one-command restore.
 
-> This repository ships the script **only**. No copy of the third-party application and no
-> modified binary is hosted here — grab the original from the author's repo.
+## Download (ready to run)
+
+**[⬇ Cowabunga Lite Chinese Edition 1.0.2.zip](https://github.com/jin-shuo/cowabunga-lite-zh/releases/latest)**
+(~29 MB, Windows x64)
+
+Unzip and double-click `CowabungaLite.exe` — no Python required. The archive also contains the
+original English executable (rename to switch back), the patch script, and a readme.
+
+This is a modified build of a GPL-3.0 program; see **[NOTICE.md](NOTICE.md)** for upstream
+source, the exact scope of changes, and how to reproduce them.
 
 ## Why there is no "language pack" for this app
 
@@ -104,7 +112,12 @@ would overflow.
 
 ## License
 
-Script: MIT. UI source strings and the application itself belong to
-[leminlimez](https://github.com/leminlimez) and the
-[Cowabunga Lite contributors](https://github.com/leminlimez/CowabungaLite/graphs/contributors).
-This repository contains none of their binary artifacts.
+The distribution as a whole is released under **GNU GPL v3.0** (see [LICENSE](LICENSE)), since it
+bundles a modified binary of an upstream GPL-3.0 program. `汉化.py` and the docs are original work
+of this repository's author, licensed MIT (GPL-3.0 compatible).
+
+Upstream: **Cowabunga Lite for Windows 1.0.2** from
+[Avangelista/CowabungaLiteUniversal](https://github.com/Avangelista/CowabungaLiteUniversal)
+(tag `1.0.2`); the original macOS app is by [leminlimez](https://github.com/leminlimez).
+Scope of modification, date and reproduction steps: [NOTICE.md](NOTICE.md).
+Not affiliated with or endorsed by the upstream authors.

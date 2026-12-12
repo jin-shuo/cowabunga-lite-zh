@@ -2,10 +2,21 @@
 
 [English](README.en.md) · **简体中文**
 
-给 [Cowabunga Lite](https://github.com/leminlimez/CowabungaLite)（Windows 1.0.2）的
-**离线汉化脚本**。界面里 183 处英文 → 中文，不联网、不改签名逻辑、可一键还原。
+给 [Cowabunga Lite](https://github.com/Avangelista/CowabungaLiteUniversal) 做的**简体中文版**：
+界面里 183 处英文 → 中文，附同源汉化脚本，可一键还原。
 
-> 本仓库**只发布脚本**，不提供任何第三方程序本体或改版二进制。原版请去作者仓库取。
+## 下载即用版
+
+**[⬇ Cowabunga Lite 中文版 1.0.2.zip](https://github.com/jin-shuo/cowabunga-lite-zh/releases/latest)**
+（约 29 MB，Windows x64）
+
+解压后双击 `CowabungaLite.exe` 即可，**不需要装 Python**。包内附：
+
+- `原版备份\CowabungaLite_英文原版.exe` —— 想回英文，改名覆盖即可
+- `工具\汉化.py` —— 汉化脚本本体
+- `读我.txt` —— 目录说明与已知残留
+
+分发的是 GPL-3.0 程序的修改版本，来源、修改范围、复现方式见 **[NOTICE.md](NOTICE.md)**。
 
 ## 为什么不是"语言包"
 
@@ -93,6 +104,11 @@ python 汉化.py --restore  # 还原英文原版
 
 ## 许可
 
-脚本部分 MIT。界面原文与程序版权归 [leminlimez](https://github.com/leminlimez) 与
-[Cowabunga Lite 贡献者](https://github.com/leminlimez/CowabungaLite/graphs/contributors) 所有，
-本仓库不包含其任何二进制构件。
+本分发包整体按 **GNU GPL v3.0** 分发（全文见 [LICENSE](LICENSE)），因为其中包含
+上游 GPL-3.0 程序的修改二进制。`汉化.py` 与文档为本仓库作者原创，以 MIT 授权，
+与 GPL-3.0 兼容。
+
+上游：**Cowabunga Lite for Windows 1.0.2**，来自
+[Avangelista/CowabungaLiteUniversal](https://github.com/Avangelista/CowabungaLiteUniversal)（tag `1.0.2`）；
+原始 macOS 版由 [leminlimez](https://github.com/leminlimez) 开发。修改范围、日期与复现方式见
+[NOTICE.md](NOTICE.md)。本分发包与上游作者无隶属关系，未经其背书。
